@@ -26,119 +26,85 @@ const Login = () => {
   };
 
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
-        <h2 style={styles.title}>Login to Your Account</h2>
+    <div className="auth-container">
+      <div className="auth-card">
+        <div className="auth-header">
+          <div className="auth-icon">
+            <i className="fas fa-sign-in-alt"></i>
+          </div>
+          <h2 className="auth-title">Welcome Back</h2>
+          <p className="auth-subtitle">Sign in to your account to continue</p>
+        </div>
 
-        {error && <div style={styles.error}>{error}</div>}
+        {error && (
+          <div className="error-message">
+            <i className="fas fa-exclamation-triangle"></i>
+            <span>{error}</span>
+          </div>
+        )}
 
-        <form onSubmit={handleSubmit} style={styles.form}>
-          <div style={styles.formGroup}>
-            <label style={styles.label}>Email</label>
+        <form onSubmit={handleSubmit} className="auth-form">
+          <div className="form-group">
+            <label className="form-label">
+              <i className="fas fa-envelope"></i>
+              Email Address
+            </label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              style={styles.input}
+              className="form-input"
+              placeholder="Enter your email"
               required
             />
           </div>
 
-          <div style={styles.formGroup}>
-            <label style={styles.label}>Password</label>
+          <div className="form-group">
+            <label className="form-label">
+              <i className="fas fa-lock"></i>
+              Password
+            </label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              style={styles.input}
+              className="form-input"
+              placeholder="Enter your password"
               required
             />
           </div>
 
-          <button type="submit" style={styles.button} disabled={loading}>
-            {loading ? "Logging in..." : "Login"}
+          <button 
+            type="submit" 
+            className="btn btn-primary auth-button" 
+            disabled={loading}
+          >
+            {loading ? (
+              <>
+                <div className="spinner-small"></div>
+                <span>Signing in...</span>
+              </>
+            ) : (
+              <>
+                <i className="fas fa-sign-in-alt"></i>
+                <span>Sign In</span>
+              </>
+            )}
           </button>
         </form>
 
-        <p style={styles.footer}>
-          Don't have an account?{" "}
-          <Link to="/signup" style={styles.link}>
-            Sign Up
-          </Link>
-        </p>
+        <div className="auth-footer">
+          <p>
+            Don't have an account?{" "}
+            <Link to="/signup" className="auth-link">
+              Create one now
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );
 };
 
-const styles = {
-  container: {
-    minHeight: "calc(100vh - 70px)",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#ecf0f1",
-    padding: "20px",
-  },
-  card: {
-    backgroundColor: "white",
-    padding: "2rem",
-    borderRadius: "8px",
-    boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
-    width: "100%",
-    maxWidth: "400px",
-  },
-  title: {
-    textAlign: "center",
-    marginBottom: "1.5rem",
-    color: "#2c3e50",
-  },
-  error: {
-    backgroundColor: "#e74c3c",
-    color: "white",
-    padding: "0.75rem",
-    borderRadius: "4px",
-    marginBottom: "1rem",
-  },
-  form: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "1rem",
-  },
-  formGroup: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "0.5rem",
-  },
-  label: {
-    color: "#2c3e50",
-    fontWeight: "500",
-  },
-  input: {
-    padding: "0.75rem",
-    border: "1px solid #bdc3c7",
-    borderRadius: "4px",
-    fontSize: "1rem",
-  },
-  button: {
-    backgroundColor: "#3498db",
-    color: "white",
-    border: "none",
-    padding: "0.75rem",
-    borderRadius: "4px",
-    cursor: "pointer",
-    fontSize: "1rem",
-    marginTop: "0.5rem",
-  },
-  footer: {
-    textAlign: "center",
-    marginTop: "1.5rem",
-    color: "#7f8c8d",
-  },
-  link: {
-    color: "#3498db",
-    textDecoration: "none",
-  },
-};
 
 export default Login;

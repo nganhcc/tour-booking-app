@@ -48,145 +48,119 @@ const Signup = () => {
   };
 
   return (
-    <div style={styles.container}>
-      <div style={styles.card}>
-        <h2 style={styles.title}>Create an Account</h2>
+    <div className="auth-container">
+      <div className="auth-card">
+        <div className="auth-header">
+          <div className="auth-icon">
+            <i className="fas fa-user-plus"></i>
+          </div>
+          <h2 className="auth-title">Create Account</h2>
+          <p className="auth-subtitle">Join us and start your journey</p>
+        </div>
 
-        {error && <div style={styles.error}>{error}</div>}
+        {error && (
+          <div className="error-message">
+            <i className="fas fa-exclamation-triangle"></i>
+            <span>{error}</span>
+          </div>
+        )}
 
-        <form onSubmit={handleSubmit} style={styles.form}>
-          <div style={styles.formGroup}>
-            <label style={styles.label}>Full Name</label>
+        <form onSubmit={handleSubmit} className="auth-form">
+          <div className="form-group">
+            <label className="form-label">
+              <i className="fas fa-user"></i>
+              Full Name
+            </label>
             <input
               type="text"
               name="name"
               value={formData.name}
               onChange={handleChange}
-              style={styles.input}
+              className="form-input"
+              placeholder="Enter your full name"
               required
             />
           </div>
 
-          <div style={styles.formGroup}>
-            <label style={styles.label}>Email</label>
+          <div className="form-group">
+            <label className="form-label">
+              <i className="fas fa-envelope"></i>
+              Email Address
+            </label>
             <input
               type="email"
               name="email"
               value={formData.email}
               onChange={handleChange}
-              style={styles.input}
+              className="form-input"
+              placeholder="Enter your email"
               required
             />
           </div>
 
-          <div style={styles.formGroup}>
-            <label style={styles.label}>Password</label>
+          <div className="form-group">
+            <label className="form-label">
+              <i className="fas fa-lock"></i>
+              Password
+            </label>
             <input
               type="password"
               name="password"
               value={formData.password}
               onChange={handleChange}
-              style={styles.input}
+              className="form-input"
+              placeholder="Create a password"
               required
             />
           </div>
 
-          <div style={styles.formGroup}>
-            <label style={styles.label}>Confirm Password</label>
+          <div className="form-group">
+            <label className="form-label">
+              <i className="fas fa-lock"></i>
+              Confirm Password
+            </label>
             <input
               type="password"
               name="confirmPassword"
               value={formData.confirmPassword}
               onChange={handleChange}
-              style={styles.input}
+              className="form-input"
+              placeholder="Confirm your password"
               required
             />
           </div>
 
-          <button type="submit" style={styles.button} disabled={loading}>
-            {loading ? "Creating Account..." : "Sign Up"}
+          <button 
+            type="submit" 
+            className="btn btn-success auth-button" 
+            disabled={loading}
+          >
+            {loading ? (
+              <>
+                <div className="spinner-small"></div>
+                <span>Creating Account...</span>
+              </>
+            ) : (
+              <>
+                <i className="fas fa-user-plus"></i>
+                <span>Create Account</span>
+              </>
+            )}
           </button>
         </form>
 
-        <p style={styles.footer}>
-          Already have an account?{" "}
-          <Link to="/login" style={styles.link}>
-            Login
-          </Link>
-        </p>
+        <div className="auth-footer">
+          <p>
+            Already have an account?{" "}
+            <Link to="/login" className="auth-link">
+              Sign in here
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );
 };
 
-const styles = {
-  container: {
-    minHeight: "calc(100vh - 70px)",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    backgroundColor: "#ecf0f1",
-    padding: "20px",
-  },
-  card: {
-    backgroundColor: "white",
-    padding: "2rem",
-    borderRadius: "8px",
-    boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
-    width: "100%",
-    maxWidth: "400px",
-  },
-  title: {
-    textAlign: "center",
-    marginBottom: "1.5rem",
-    color: "#2c3e50",
-  },
-  error: {
-    backgroundColor: "#e74c3c",
-    color: "white",
-    padding: "0.75rem",
-    borderRadius: "4px",
-    marginBottom: "1rem",
-  },
-  form: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "1rem",
-  },
-  formGroup: {
-    display: "flex",
-    flexDirection: "column",
-    gap: "0.5rem",
-  },
-  label: {
-    color: "#2c3e50",
-    fontWeight: "500",
-  },
-  input: {
-    padding: "0.75rem",
-    border: "1px solid #bdc3c7",
-    borderRadius: "4px",
-    fontSize: "1rem",
-  },
-  button: {
-    backgroundColor: "#27ae60",
-    color: "white",
-    border: "none",
-    padding: "0.75rem",
-    borderRadius: "4px",
-    cursor: "pointer",
-    fontSize: "1rem",
-    marginTop: "0.5rem",
-  },
-  footer: {
-    textAlign: "center",
-    marginTop: "1.5rem",
-    color: "#7f8c8d",
-  },
-  link: {
-    color: "#3498db",
-    textDecoration: "none",
-  },
-};
 
 export default Signup;

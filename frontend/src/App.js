@@ -8,12 +8,13 @@ import Signup from "./pages/Signup";
 import TourDetails from "./pages/TourDetails";
 import MyBookings from "./pages/MyBookings";
 import AdminDashboard from "./pages/AdminDashboard";
+import "./styles/global.css";
 
 function App() {
   return (
     <Router>
       <AuthProvider>
-        <div style={{ fontFamily: "Arial, sans-serif" }}>
+        <div className="app">
           <Navbar />
           <Routes>
             <Route path="/" element={<Home />} />

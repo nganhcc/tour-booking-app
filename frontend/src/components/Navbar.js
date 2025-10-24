@@ -11,39 +11,49 @@ const Navbar = () => {
   };
 
   return (
-    <nav style={styles.navbar}>
-      <div style={styles.container}>
-        <Link to="/" style={styles.logo}>
-          TourBooking
+    <nav className="navbar">
+      <div className="navbar-container">
+        <Link to="/" className="navbar-logo">
+          <i className="fas fa-map-marked-alt"></i>
+          <span>TourBooking</span>
         </Link>
 
-        <div style={styles.navLinks}>
-          <Link to="/" style={styles.link}>
-            Home
+        <div className="navbar-links">
+          <Link to="/" className="navbar-link">
+            <i className="fas fa-home"></i>
+            <span>Home</span>
           </Link>
 
           {user ? (
             <>
-              <Link to="/my-bookings" style={styles.link}>
-                My Bookings
+              <Link to="/my-bookings" className="navbar-link">
+                <i className="fas fa-calendar-check"></i>
+                <span>My Bookings</span>
               </Link>
               {user.role === "admin" && (
-                <Link to="/admin" style={styles.link}>
-                  Admin
+                <Link to="/admin" className="navbar-link">
+                  <i className="fas fa-cog"></i>
+                  <span>Admin</span>
                 </Link>
               )}
-              <span style={styles.userName}>Hello, {user.name}</span>
-              <button onClick={handleLogout} style={styles.button}>
-                Logout
+              <div className="navbar-user">
+                <i className="fas fa-user-circle"></i>
+                <span>Hello, {user.name}</span>
+              </div>
+              <button onClick={handleLogout} className="btn btn-danger btn-sm">
+                <i className="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
               </button>
             </>
           ) : (
             <>
-              <Link to="/login" style={styles.link}>
-                Login
+              <Link to="/login" className="navbar-link">
+                <i className="fas fa-sign-in-alt"></i>
+                <span>Login</span>
               </Link>
-              <Link to="/signup" style={styles.buttonLink}>
-                Sign Up
+              <Link to="/signup" className="btn btn-success btn-sm">
+                <i className="fas fa-user-plus"></i>
+                <span>Sign Up</span>
               </Link>
             </>
           )}
@@ -53,57 +63,5 @@ const Navbar = () => {
   );
 };
 
-const styles = {
-  navbar: {
-    backgroundColor: "#2c3e50",
-    padding: "1rem 0",
-    boxShadow: "0 2px 4px rgba(0,0,0,0.1)",
-  },
-  container: {
-    maxWidth: "1200px",
-    margin: "0 auto",
-    padding: "0 20px",
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-  },
-  logo: {
-    color: "white",
-    fontSize: "1.5rem",
-    fontWeight: "bold",
-    textDecoration: "none",
-  },
-  navLinks: {
-    display: "flex",
-    alignItems: "center",
-    gap: "1.5rem",
-  },
-  link: {
-    color: "white",
-    textDecoration: "none",
-    fontSize: "1rem",
-  },
-  userName: {
-    color: "#ecf0f1",
-    fontSize: "0.9rem",
-  },
-  button: {
-    backgroundColor: "#e74c3c",
-    color: "white",
-    border: "none",
-    padding: "0.5rem 1rem",
-    borderRadius: "4px",
-    cursor: "pointer",
-    fontSize: "1rem",
-  },
-  buttonLink: {
-    backgroundColor: "#27ae60",
-    color: "white",
-    textDecoration: "none",
-    padding: "0.5rem 1rem",
-    borderRadius: "4px",
-    fontSize: "1rem",
-  },
-};
 
 export default Navbar;
